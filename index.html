@@ -29,7 +29,7 @@ s.add(new T.HemisphereLight('#e8f0f5','#7a7060',1.7));const sun=new T.Directiona
 const free=new T.PerspectiveCamera(45,1,.3,1500),fix=new T.PerspectiveCamera();fix.matrixAutoUpdate=false;
 const o=new OrbitControls(free,r.domElement);o.maxPolarAngle=1.56;o.zoomToCursor=true;
 const VIEWS={'From the air':[[-76,74,88],[44,2,-32]],'Brook Street and Vernon Street corner':[[-17,2.6,15],[16,5.5,-12]],'Up Vernon Street':[[20,3,10.5],[80,7,-1]],'The point':[[153,8,15],[118,8,-4]],'Newsagent on Berry Street':[[6,3.4,-84],[26,5,-58]],'Inside the yard':[[33,3.6,-33],[47,5.2,-7]],'The drive shaft, roofs faded':[[52,50,-112],[52,6,-40]]};let roof=null,shaft=null;const solid=[],GROUND=['road','pavement','land','yard'];
-function fade(on){if(!roof)return;for(const m of roof){m.transparent=on;m.opacity=on?.13:1;m.depthWrite=!on;m.forceSinglePass=true;m.needsUpdate=true}for(const m of shaft){m.emissive.set(on?'#ff5a1f':'#000');m.emissiveIntensity=1.2;m.depthTest=!on;m.transparent=on;m.needsUpdate=true}}
+function fade(on){if(!roof)return;for(const m of roof){m.transparent=on;m.opacity=on?.13:1;m.depthWrite=!on;m.forceSinglePass=true;m.needsUpdate=true}for(const m of shaft){m.emissive.set(on?'#ff5a1f':'#000');m.emissiveIntensity=1.2;m.needsUpdate=true}}
 let cur=null,dirty=true;
 // Some photos were taken with part of the block already gone. For them the same part of the model is taken away, until one of the views is chosen or another photo opened.
 let cutOn=false;const planes=CUT.planes.map(p=>new T.Plane(new T.Vector3(p[0],p[1],p[2]),p[3])),ends=new T.Group();ends.visible=false;s.add(ends);r.localClippingEnabled=true;
